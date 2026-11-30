@@ -10,11 +10,11 @@
 </p>
 
 
-\<p align="center">
-&#x20; \<strong>A Service-Oriented Architecture (SOA) Clinic Appointment & Billing System\</strong>
-&#x20; \<br />
-&#x20; Built for \<strong>IS434 — Service-Oriented Architecture\</strong>
-\</p>
+
+<div align="center">
+  <h3>A Service-Oriented Architecture (SOA) Clinic Appointment &amp; Billing System</h3>
+  <p>Built for <strong>IS434 — Service-Oriented Architecture</strong></p>
+</div>
 
 ---
 
@@ -420,4 +420,9 @@ MediBook is developed across three implementation phases.
 
 ---
 
-\<p align="center">   \<strong>MediBook — Making Clinic Visits Simpler.\</strong>   \<br />   \<sub>IS434 — Service-Oriented Architecture Project\</sub> \</p>
+
+<div align="center">
+  <h3>MediBook — Making Clinic Visits Simpler.</h3>
+  <p><sub>IS434 — Service-Oriented Architecture Project</sub></p>
+</div>
+
