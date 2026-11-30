@@ -1,12 +1,14 @@
 # MediBook — Clinic Appointment System
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Java-JDK%2011%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/Java-JDK%2011%2B-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Flask-Microservices-000000?style=for-the-badge&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-Microservices-000000?style=for-the-badge\&logo=flask\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge\&logo=mysql\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Apache%20Tomcat-10.x-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black](https://img.shields.io/badge/Apache%20Tomcat-10.x-F8DC75?style=for-the-badge\&logo=apachetomcat\&logoColor=black)" />
-\</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Java-JDK%2011%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/Flask-Microservices-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Apache%20Tomcat-10.x-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black" alt="Tomcat">
+</p>
+
 
 \<p align="center">
 &#x20; \<strong>A Service-Oriented Architecture (SOA) Clinic Appointment & Billing System\</strong>
@@ -330,11 +332,91 @@ MediBook is developed across three implementation phases.
 
 ---
 
-## 👥 Contributors
 
-\<p align="center">   Meet the team behind \<strong>MediBook\</strong>!   \<br />   A collaborative project developed by six students for IS434 — Service-Oriented Architecture. \</p>
+<h2 align="center">👥 Meet Our Team</h2>
 
-\<table align="center">   \<tr>     \<td align="center" width="33%">       \<a href="[https://github.com/HabebaHosam](https://github.com/HabebaHosam)">         \<img src="[https://github.com/HabebaHosam.png](https://github.com/HabebaHosam.png)" width="100px;" alt="Habeba Hossam"/>         \<br />         \<sub>\<b>Habeba Hossam\</b>\</sub>       \</a>       \<br />       \<a href="[https://github.com/HabebaHosam](https://github.com/HabebaHosam)">@HabebaHosam\</a>     \</td>     \<td align="center" width="33%">       \<a href="[https://github.com/bassant2005](https://github.com/bassant2005)">         \<img src="[https://github.com/bassant2005.png](https://github.com/bassant2005.png)" width="100px;" alt="Bassant Tarek"/>         \<br />         \<sub>\<b>Bassant Tarek\</b>\</sub>       \</a>       \<br />       \<a href="[https://github.com/bassant2005](https://github.com/bassant2005)">@bassant2005\</a>     \</td>     \<td align="center" width="33%">       \<a href="[https://github.com/Marria-m](https://github.com/Marria-m)">         \<img src="[https://github.com/Marria-m.png](https://github.com/Marria-m.png)" width="100px;" alt="Mariam Ehab"/>         \<br />         \<sub>\<b>Mariam Ehab\</b>\</sub>       \</a>       \<br />       \<a href="[https://github.com/Marria-m](https://github.com/Marria-m)">@Marria-m\</a>     \</td>   \</tr>   \<tr>     \<td align="center">       \<a href="[https://github.com/RahmaBahgat](https://github.com/RahmaBahgat)">         \<img src="[https://github.com/RahmaBahgat.png](https://github.com/RahmaBahgat.png)" width="100px;" alt="Rahma Bahgat"/>         \<br />         \<sub>\<b>Rahma Bahgat\</b>\</sub>       \</a>       \<br />       \<a href="[https://github.com/RahmaBahgat](https://github.com/RahmaBahgat)">@RahmaBahgat\</a>     \</td>     \<td align="center">       \<a href="[https://github.com/rawdaraafat](https://github.com/rawdaraafat)">         \<img src="[https://github.com/rawdaraafat.png](https://github.com/rawdaraafat.png)" width="100px;" alt="Rawda Raafat"/>         \<br />         \<sub>\<b>Rawda Raafat\</b>\</sub>       \</a>       \<br />       \<a href="[https://github.com/rawdaraafat](https://github.com/rawdaraafat)">@rawdaraafat\</a>     \</td>     \<td align="center">       \<a href="[https://github.com/Doha-yasser](https://github.com/Doha-yasser)">         \<img src="[https://github.com/Doha-yasser.png](https://github.com/Doha-yasser.png)" width="100px;" alt="Doha Yasser"/>         \<br />         \<sub>\<b>Doha Yasser\</b>\</sub>       \</a>       \<br />       \<a href="[https://github.com/Doha-yasser](https://github.com/Doha-yasser)">@Doha-yasser\</a>     \</td>   \</tr> \</table>
+<p align="center">
+  The people behind <strong>MediBook</strong>
+  <br>
+  Six students collaborating on a Service-Oriented Architecture project.
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/HabebaHosam">
+        <img src="https://github.com/HabebaHosam.png"
+             width="110"
+             height="110"
+             style="border-radius: 50%;"
+             alt="Habeba Hossam">
+        <br><br>
+        <strong>Habeba Hossam</strong>
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/bassant2005">
+        <img src="https://github.com/bassant2005.png"
+             width="110"
+             height="110"
+             style="border-radius: 50%;"
+             alt="Bassant Tarek">
+        <br><br>
+        <strong>Bassant Tarek</strong>
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/Marria-m">
+        <img src="https://github.com/Marria-m.png"
+             width="110"
+             height="110"
+             style="border-radius: 50%;"
+             alt="Mariam Ehab">
+        <br><br>
+        <strong>Mariam Ehab</strong>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/RahmaBahgat">
+        <img src="https://github.com/RahmaBahgat.png"
+             width="110"
+             height="110"
+             style="border-radius: 50%;"
+             alt="Rahma Bahgat">
+        <br><br>
+        <strong>Rahma Bahgat</strong>
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/rawdaraafat">
+        <img src="https://github.com/rawdaraafat.png"
+             width="110"
+             height="110"
+             style="border-radius: 50%;"
+             alt="Rawda Raafat">
+      <br><br>
+        <strong>Rawda Raafat</strong>
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/Doha-yasser">
+        <img src="https://github.com/Doha-yasser.png"
+             width="110"
+             height="110"
+             style="border-radius: 50%;"
+             alt="Doha Yasser">
+        <br><br>
+        <strong>Doha Yasser</strong>
+      </a>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub>Built with collaboration, creativity, and code.</sub>
+</p>
 
 ---
 
