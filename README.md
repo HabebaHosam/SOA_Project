@@ -198,7 +198,7 @@ Before running the services, verify the configuration in each service's `config.
 
 Make sure the following settings are correct:
 
-- Team number (`T`).
+- Team number (`10`).
 - Database host and port.
 - Database name (`clinic_system`).
 - Database username and password.
