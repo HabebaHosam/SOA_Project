@@ -1,5 +1,5 @@
 # Team configuration
-T = None  # Replace with your team number later
+T = 10
 
 CLINIC_NAME = f"MediBook-{T}" if T is not None else "MediBook-T"
 
