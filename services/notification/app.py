@@ -1,7 +1,9 @@
 from flask import Flask, jsonify
 import config
+from errors import register_error_handlers   
 
 app = Flask(__name__)
+register_error_handlers(app)                 
 
 
 @app.route("/health", methods=["GET"])
