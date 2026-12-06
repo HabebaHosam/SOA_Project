@@ -1,5 +1,6 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 from db import get_connection
+from errors import error_response
 
 doctors_bp = Blueprint("doctors", __name__)
 
@@ -31,8 +32,9 @@ def get_doctors():
 
         return jsonify({"doctors": doctors}), 200
 
-    except Exception as e:
-        return jsonify({"error": {"code": "INTERNAL_ERROR", "message": f"Database error: {str(e)}"}}), 500
+    except Exception:
+        current_app.logger.exception("Database error in doctor_schedule doctors route")
+        return error_response("INTERNAL_SERVER_ERROR", "An internal database error occurred.", 500)
 
     finally:
         if cursor: cursor.close()
@@ -50,7 +52,7 @@ def get_doctor(doctor_id):
         if doctor_id <= 0:
             raise ValueError
     except ValueError:
-        return jsonify({"error": {"code": "VALIDATION_ERROR", "message": "Invalid doctor_id. Must be a positive integer."}}), 400
+        return error_response("VALIDATION_ERROR", "Invalid doctor_id. Must be a positive integer.", 400)
 
     conn   = None
     cursor = None
@@ -65,13 +67,14 @@ def get_doctor(doctor_id):
         doctor = cursor.fetchone()
 
         if doctor is None:
-            return jsonify({"error": {"code": "NOT_FOUND", "message": f"Doctor {doctor_id} not found"}}), 404
+            return error_response("NOT_FOUND", f"Doctor {doctor_id} not found", 404)
 
         doctor["consultation_fee"] = float(doctor["consultation_fee"])
         return jsonify(doctor), 200
 
-    except Exception as e:
-        return jsonify({"error": {"code": "INTERNAL_ERROR", "message": f"Database error: {str(e)}"}}), 500
+    except Exception:
+        current_app.logger.exception("Database error in doctor_schedule doctors route")
+        return error_response("INTERNAL_SERVER_ERROR", "An internal database error occurred.", 500)
 
     finally:
         if cursor: cursor.close()

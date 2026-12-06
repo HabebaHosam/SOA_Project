@@ -1,12 +1,9 @@
 import datetime
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 from db import get_connection
+from errors import error_response
 
 slots_bp = Blueprint("slots", __name__)
-
-
-def error_response(code, message, status):
-    return jsonify({"error": {"code": code, "message": message}}), status
 
 
 def serialize_slot(slot):
@@ -84,8 +81,9 @@ def get_doctor_slots(doctor_id):
         slots = [serialize_slot(s) for s in cursor.fetchall()]
         return jsonify({"slots": slots}), 200
 
-    except Exception as e:
-        return error_response("INTERNAL_ERROR", f"Database error: {str(e)}", 500)
+    except Exception:
+        current_app.logger.exception("Database error in doctor_schedule slots route")
+        return error_response("INTERNAL_SERVER_ERROR", "An internal database error occurred.", 500)
 
     finally:
         if cursor:
@@ -120,8 +118,9 @@ def get_slot(slot_id):
 
         return jsonify(serialize_slot(slot)), 200
 
-    except Exception as e:
-        return error_response("INTERNAL_ERROR", f"Database error: {str(e)}", 500)
+    except Exception:
+        current_app.logger.exception("Database error in doctor_schedule slots route")
+        return error_response("INTERNAL_SERVER_ERROR", "An internal database error occurred.", 500)
 
     finally:
         if cursor:
@@ -173,8 +172,9 @@ def reserve_slot(slot_id):
         slot = cursor.fetchone()
         return jsonify(serialize_slot(slot)), 200
 
-    except Exception as e:
-        return error_response("INTERNAL_ERROR", f"Database error: {str(e)}", 500)
+    except Exception:
+        current_app.logger.exception("Database error in doctor_schedule slots route")
+        return error_response("INTERNAL_SERVER_ERROR", "An internal database error occurred.", 500)
 
     finally:
         if cursor:
@@ -226,8 +226,9 @@ def release_slot(slot_id):
         slot = cursor.fetchone()
         return jsonify(serialize_slot(slot)), 200
 
-    except Exception as e:
-        return error_response("INTERNAL_ERROR", f"Database error: {str(e)}", 500)
+    except Exception:
+        current_app.logger.exception("Database error in doctor_schedule slots route")
+        return error_response("INTERNAL_SERVER_ERROR", "An internal database error occurred.", 500)
 
     finally:
         if cursor:

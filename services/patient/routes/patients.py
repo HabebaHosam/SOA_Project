@@ -1,7 +1,7 @@
 import re
 import mysql.connector
 import requests
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import config
@@ -238,18 +238,20 @@ def register_patient():
                 f"Email '{cleaned['email']}' is already registered.",
                 409,
             )
+        current_app.logger.exception("Database integrity error in register_patient")
         return error_response(
             "INTERNAL_SERVER_ERROR",
-            f"Database integrity error: {str(exc)}",
+            "An internal database error occurred.",
             500,
         )
 
-    except Exception as exc:
+    except Exception:
         if conn:
             conn.rollback()
+        current_app.logger.exception("Database error in register_patient")
         return error_response(
             "INTERNAL_SERVER_ERROR",
-            f"Database error: {str(exc)}",
+            "An internal database error occurred.",
             500,
         )
 
@@ -301,10 +303,11 @@ def login_patient():
             "name": row["name"],
         }), 200
 
-    except Exception as exc:
+    except Exception:
+        current_app.logger.exception("Database error in patient service")
         return error_response(
             "INTERNAL_SERVER_ERROR",
-            f"Database error: {str(exc)}",
+            "An internal database error occurred.",
             500,
         )
 
@@ -339,10 +342,11 @@ def get_patient(patient_id):
 
         return jsonify(serialize_patient(patient)), 200
 
-    except Exception as exc:
+    except Exception:
+        current_app.logger.exception("Database error in patient service")
         return error_response(
             "INTERNAL_SERVER_ERROR",
-            f"Database error: {str(exc)}",
+            "An internal database error occurred.",
             500,
         )
 
@@ -384,12 +388,13 @@ def increment_patient_visits(patient_id):
         patient = cursor.fetchone()
         return jsonify(serialize_patient(patient)), 200
 
-    except Exception as exc:
+    except Exception:
         if conn:
             conn.rollback()
+        current_app.logger.exception("Database error in increment_patient_visits")
         return error_response(
             "INTERNAL_SERVER_ERROR",
-            f"Database error: {str(exc)}",
+            "An internal database error occurred.",
             500,
         )
 

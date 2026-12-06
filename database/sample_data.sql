@@ -33,7 +33,9 @@ SELECT * FROM slots;
 SELECT * FROM insurance_plans;
 
 -- ------------------------------------------------------------------
-CREATE USER 'clinic_user'@'localhost'
+CREATE USER IF NOT EXISTS 'clinic_user'@'localhost'
+IDENTIFIED BY 'Password123*';
+ALTER USER 'clinic_user'@'localhost'
 IDENTIFIED BY 'Password123*';
 GRANT SELECT, INSERT, UPDATE
 ON clinic_system.*

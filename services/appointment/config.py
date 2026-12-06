@@ -18,7 +18,7 @@ DB_HOST = "localhost"
 DB_PORT = 3306
 DB_NAME = "clinic_system"
 DB_USER = "clinic_user"
-DB_PASSWORD = "YOUR_DATABASE_PASSWORD"
+DB_PASSWORD = "Password123*"
 
 # Service URLs
 DOCTOR_SERVICE_URL = "http://localhost:5002"

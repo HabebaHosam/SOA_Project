@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify
+from flask import Blueprint, current_app, jsonify
 from db import get_connection
 from errors import error_response
 
@@ -48,10 +48,11 @@ def get_plan(plan_code):
 
         return jsonify(serialize_plan(row)), 200
 
-    except Exception as exc:
+    except Exception:
+        current_app.logger.exception("Database error in get_plan")
         return error_response(
             "INTERNAL_SERVER_ERROR",
-            f"Database error: {str(exc)}",
+            "An internal database error occurred.",
             500,
         )
 
