@@ -162,7 +162,7 @@ Make sure the following tools are installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Marria-m/SOA_Project.git
+git clone https://github.com/HabebaHosam/SOA_Project.git
 cd SOA_Project
 ```
 
@@ -284,7 +284,7 @@ Example:
 
 ```sql
 UPDATE slots
-SET status = 'RESERVED'
+SET status = 'BOOKED'
 WHERE slot_id = %s
   AND status = 'AVAILABLE';
 ```
@@ -301,10 +301,11 @@ MediBook is developed across three implementation phases.
 
 - [x] Database schema and sample data
 - [x] Doctor & Schedule Service
-- [ ] Patient Service (registration, login, profile, and visits)
-- [ ] Billing Service (insurance plan lookup)
-- [ ] Health endpoints for all five services
-- [ ] JSP pages: Register, Login, Index, and Slots
+- [x] Patient Service (registration, login, profile, and visits)
+- [x] Billing Service (insurance plan lookup)
+- [x] Health endpoints for all five services
+- [x] JSP pages: Register, Login, Index, and Slots
+- [x] Postman collection (`postman/medibook-10.postman_collection.json`)
 
 ### Phase 2 — Booking
 
@@ -325,90 +326,22 @@ MediBook is developed across three implementation phases.
 ---
 
 
-<h2 align="center">👥 Meet Our Team</h2>
+<h2 align="center">👥 Team Members, IDs &amp; Ownership</h2>
 
 <p align="center">
-  The people behind <strong>MediBook</strong>
+  <strong>Team Number (T): 10</strong> — <code>MediBook-10</code>
   <br>
-  Six students collaborating on a Service-Oriented Architecture project.
+  Six students collaborating on the IS434 Service-Oriented Architecture project.
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center" width="33%">
-      <a href="https://github.com/HabebaHosam">
-        <img src="https://github.com/HabebaHosam.png"
-             width="110"
-             height="110"
-             style="border-radius: 50%;"
-             alt="Habeba Hossam">
-        <br><br>
-        <strong>Habeba Hossam</strong>
-      </a>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/bassant2005">
-        <img src="https://github.com/bassant2005.png"
-             width="110"
-             height="110"
-             style="border-radius: 50%;"
-             alt="Bassant Tarek">
-        <br><br>
-        <strong>Bassant Tarek</strong>
-      </a>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/Marria-m">
-        <img src="https://github.com/Marria-m.png"
-             width="110"
-             height="110"
-             style="border-radius: 50%;"
-             alt="Mariam Ehab">
-        <br><br>
-        <strong>Mariam Ehab</strong>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <a href="https://github.com/RahmaBahgat">
-        <img src="https://github.com/RahmaBahgat.png"
-             width="110"
-             height="110"
-             style="border-radius: 50%;"
-             alt="Rahma Bahgat">
-        <br><br>
-        <strong>Rahma Bahgat</strong>
-      </a>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/rawdaraafat">
-        <img src="https://github.com/rawdaraafat.png"
-             width="110"
-             height="110"
-             style="border-radius: 50%;"
-             alt="Rawda Raafat">
-      <br><br>
-        <strong>Rawda Raafat</strong>
-      </a>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/Doha-yasser">
-        <img src="https://github.com/Doha-yasser.png"
-             width="110"
-             height="110"
-             style="border-radius: 50%;"
-             alt="Doha Yasser">
-        <br><br>
-        <strong>Doha Yasser</strong>
-      </a>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <sub>Built with collaboration, creativity, and code.</sub>
-</p>
+| Role | Name | Student ID | GitHub | Owned Component &amp; Responsibilities |
+|---|---|---|---|---|
+| **Person 1** | **Bassant Tarek** | `20231037` | [@bassant2005](https://github.com/bassant2005) | **Appointment Service (`:5001`) + Database Coordinator** — Flask setup &amp; `/health`, `clinic_system` DB initialization, `appointments` table, limited MySQL user, final `schema.sql` |
+| **Person 2** | **Mariam Ehab** | `20231160` | [@Marria-m](https://github.com/Marria-m) | **Doctor &amp; Schedule Service (`:5002`)** — All doctor &amp; slot endpoints, atomic slot reservation/release, `/health`, `doctors` &amp; `slots` tables + sample data |
+| **Person 3** | **Rahma Bahgat** | `20231056` | [@RahmaBahgat](https://github.com/RahmaBahgat) | **Billing Service (`:5003`)** — Flask setup, `GET /api/billing/plans/{plan_code}`, `/health`, `insurance_plans` &amp; `invoices` tables + sample plans (`BASIC`, `GOLD`, `STAFF`) |
+| **Person 4** | **Rawda Raafat** | `20231067` | [@rawdaraafat](https://github.com/rawdaraafat) | **Patient Service (`:5004`)** — `register`, `login`, `profile`, `visits`, Werkzeug password hashing, Billing plan check, `/health`, `patients` table |
+| **Person 5** | **Doha Yasser** | `20231089` | [@Doha-yasser](https://github.com/Doha-yasser) | **Notification Service (`:5005`) + Postman Collection** — Flask setup &amp; `/health`, `notification_log` table, team Postman collection (`medibook-10.postman_collection.json`) |
+| **Person 6 [Leader]** | **Habeba Hossam** | `20230117` | [@HabebaHosam](https://github.com/HabebaHosam) | **JSP Frontend (`:8080`)** — Tomcat 10.x Maven web app, `HttpClient`, Gson, `register.jsp`, `login.jsp`, `index.jsp`, `slots.jsp`, `error.jsp`, Servlets &amp; session management |
 
 ---
 
