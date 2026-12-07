@@ -1,5 +1,5 @@
-$python = "C:\Users\habeb\AppData\Local\Microsoft\WindowsApps\python3.13.exe"
-$servicesRoot = "D:\SOA_Project\SOA_Project\services"
+$python = "C:\Users\H P\AppData\Local\Programs\Python\Python313\python.exe"
+$servicesRoot = Join-Path $PSScriptRoot "services"
 
 $services = @(
     @{ Name = "appointment";     Port = 5001; Dir = (Join-Path $servicesRoot "appointment") },
