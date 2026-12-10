@@ -1,5 +1,10 @@
-$python = "C:\Users\habeb\AppData\Local\Microsoft\WindowsApps\python3.13.exe"
-$servicesRoot = "D:\SOA_Project\SOA_Project\services"
+$venvPython = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
+if (Test-Path $venvPython) {
+    $python = $venvPython
+} else {
+    $python = "python"
+}
+$servicesRoot = Join-Path $PSScriptRoot "services"
 
 $services = @(
     @{ Name = "appointment";     Port = 5001; Dir = (Join-Path $servicesRoot "appointment") },
