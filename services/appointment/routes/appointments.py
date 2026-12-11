@@ -372,7 +372,7 @@ def book_appointment():
             timeout=config.REQUEST_TIMEOUT
         )
 
-        if notification_response.status_code != 201:
+        if billing_response.status_code not in (200, 201):
             notification_status = "FAILED"
 
     except requests.RequestException:
@@ -446,7 +446,7 @@ def get_appointment(appointment_id):
 
         serialize_appointment(appointment)
 
-        return jsonify({"appointment": appointment}), 200
+        return jsonify(appointment), 200
 
     finally:
         if cursor:
@@ -496,7 +496,7 @@ def get_patient_appointments():
                    reason, status, created_at, updated_at
             FROM appointments
             WHERE patient_id = %s
-            ORDER BY created_at DESC
+            ORDER BY created_at DESC, appointment_id DESC
             """,
             (patient_id,)
         )
