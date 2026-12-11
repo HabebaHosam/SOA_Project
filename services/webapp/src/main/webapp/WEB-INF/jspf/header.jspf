@@ -1,0 +1,29 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="en_US"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${pageTitle}"/> | <c:out value="${clinicName}"/></title>
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="${pageContext.request.contextPath}/doctors"><c:out value="${clinicName}"/></a>
+  <nav>
+    <c:choose>
+      <c:when test="${not empty sessionScope.patient_id}">
+        <span class="hello">Hello, <c:out value="${sessionScope.patient_name}"/></span>
+        <a href="${pageContext.request.contextPath}/doctors">Doctors</a>
+        <a href="${pageContext.request.contextPath}/logout">Logout</a>
+      </c:when>
+      <c:otherwise>
+        <a href="${pageContext.request.contextPath}/login.jsp">Login</a>
+        <a href="${pageContext.request.contextPath}/register.jsp">Register</a>
+      </c:otherwise>
+    </c:choose>
+  </nav>
+</header>
+<main class="container">

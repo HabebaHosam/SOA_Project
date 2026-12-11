@@ -1,9 +1,12 @@
 from flask import Flask, jsonify
 import config
-from errors import register_error_handlers   
+from errors import register_error_handlers
+from routes.notifications import notifications_bp
 
 app = Flask(__name__)
-register_error_handlers(app)                 
+
+register_error_handlers(app)
+app.register_blueprint(notifications_bp)
 
 
 @app.route("/health", methods=["GET"])
