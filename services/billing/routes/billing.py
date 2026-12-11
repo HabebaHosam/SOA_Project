@@ -272,3 +272,59 @@ def get_invoice(appointment_id):
             cursor.close()
         if conn:
             conn.close()
+
+
+@billing_bp.route("/api/billing/invoices/<appointment_id>/cancel", methods=["PUT"])
+def cancel_invoice(appointment_id):
+    """Mark an ISSUED invoice as CANCELLED (used by cancel and by booking compensation)."""
+    parsed_id, err = parse_positive_int(appointment_id, "appointment_id")
+    if err:
+        return err
+
+    conn = None
+    cursor = None
+    try:
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        cursor.execute(
+            "UPDATE invoices SET status = 'CANCELLED' "
+            "WHERE appointment_id = %s AND status = 'ISSUED'",
+            (parsed_id,),
+        )
+        updated = cursor.rowcount
+        conn.commit()
+
+        cursor.execute(
+            f"SELECT {INVOICE_COLUMNS} FROM invoices WHERE appointment_id = %s",
+            (parsed_id,),
+        )
+        invoice = cursor.fetchone()
+
+        if invoice is None:
+            return error_response(
+                "NOT_FOUND",
+                f"Invoice for appointment {parsed_id} not found.",
+                404,
+            )
+        if updated <= 0:
+            return error_response(
+                "INVALID_STATUS",
+                f"Invoice for appointment {parsed_id} is already cancelled.",
+                409,
+            )
+        return jsonify(serialize_invoice(invoice)), 200
+
+    except Exception:
+        current_app.logger.exception("Database error in cancel_invoice")
+        return error_response(
+            "INTERNAL_SERVER_ERROR",
+            "An internal database error occurred.",
+            500,
+        )
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
