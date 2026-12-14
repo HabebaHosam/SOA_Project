@@ -74,6 +74,7 @@
                                 <li>
                                     <span class="time"><c:out value="${slot.startTime}"/></span>
                                     <span class="state">Available</span>
+                                    <a class="button" href="${pageContext.request.contextPath}/quote?doctorId=${doctor.doctorId}&amp;slotId=${slot.slotId}">Book</a>
                                 </li>
                             </c:forEach>
                         </ul>
