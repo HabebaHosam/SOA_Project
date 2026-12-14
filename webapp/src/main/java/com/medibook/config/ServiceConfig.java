@@ -23,6 +23,8 @@ public final class ServiceConfig {
 
     public static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(
             Long.parseLong(require("request.timeout.seconds")));
+    public static final Duration APPOINTMENT_REQUEST_TIMEOUT = Duration.ofSeconds(
+            Long.parseLong(require("appointment.timeout.seconds")));
 
     public static final String PATIENT_ID_ATTRIBUTE = "patient_id";
     public static final String PATIENT_ATTRIBUTE = "loggedInPatient";
