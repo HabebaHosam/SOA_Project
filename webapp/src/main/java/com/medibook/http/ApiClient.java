@@ -61,6 +61,15 @@ public final class ApiClient {
         return send(serviceName, request);
     }
 
+    public ServiceResponse put(String serviceName, String url) {
+        HttpRequest request = HttpRequest.newBuilder(java.net.URI.create(url))
+                .timeout(ServiceConfig.REQUEST_TIMEOUT)
+                .header("Accept", "application/json")
+                .PUT(HttpRequest.BodyPublishers.noBody())
+                .build();
+        return send(serviceName, request);
+    }
+
     public <T> T fromJson(String json, Class<T> type) {
         if (json == null || json.isBlank()) {
             return null;

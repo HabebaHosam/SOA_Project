@@ -1,3 +1,4 @@
+import datetime
 import requests
 from flask import Blueprint, jsonify, request, current_app
 
@@ -476,14 +477,17 @@ def get_appointment(appointment_id):
     "/api/appointments",
     methods=["GET"]
 )
-def get_patient_appointments():
+def get_appointments():
+    doctor_id = request.args.get("doctor_id")
+    if doctor_id is not None:
+        return get_doctor_appointments_by_date(doctor_id, request.args.get("date"))
 
     patient_id = request.args.get("patient_id")
 
     if patient_id is None:
         return error_response(
             "VALIDATION_ERROR",
-            "patient_id is required",
+            "patient_id or doctor_id is required",
             400
         )
 
@@ -534,3 +538,122 @@ def get_patient_appointments():
             cursor.close()
         if conn:
             conn.close()
+
+
+def get_doctor_appointments_by_date(raw_doctor_id, raw_date):
+    """F1 Doctor Dashboard: return a doctor's appointments on a given date with patient names."""
+    try:
+        doctor_id = int(raw_doctor_id)
+        if doctor_id <= 0:
+            raise ValueError
+    except (TypeError, ValueError):
+        return error_response(
+            "VALIDATION_ERROR",
+            "doctor_id must be a positive integer",
+            400
+        )
+
+    if not raw_date or not raw_date.strip():
+        return error_response(
+            "VALIDATION_ERROR",
+            "date is required (YYYY-MM-DD)",
+            400
+        )
+    target_date = raw_date.strip()
+    try:
+        datetime.date.fromisoformat(target_date)
+    except ValueError:
+        return error_response(
+            "VALIDATION_ERROR",
+            "Invalid date format. Expected YYYY-MM-DD",
+            400
+        )
+
+    conn = None
+    cursor = None
+    try:
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute(
+            """
+            SELECT appointment_id, patient_id, doctor_id, slot_id,
+                   reason, status, created_at, updated_at
+            FROM appointments
+            WHERE doctor_id = %s
+            ORDER BY appointment_id ASC
+            """,
+            (doctor_id,)
+        )
+        rows = cursor.fetchall()
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    patient_names = {}
+    matching = []
+
+    for row in rows:
+        try:
+            slot_resp = requests.get(
+                f"{config.DOCTOR_SERVICE_URL}/api/slots/{row['slot_id']}",
+                timeout=config.REQUEST_TIMEOUT,
+            )
+        except requests.RequestException:
+            return error_response(
+                "SERVICE_UNAVAILABLE",
+                "Doctor & Schedule service is unavailable",
+                503,
+            )
+
+        if slot_resp.status_code >= 500:
+            return error_response(
+                "SERVICE_UNAVAILABLE",
+                "Doctor & Schedule service is unavailable",
+                503,
+            )
+        if slot_resp.status_code != 200:
+            continue
+
+        slot_data = get_service_data(slot_resp)
+        if slot_data.get("slot_date") != target_date:
+            continue
+
+        pid = row["patient_id"]
+        if pid not in patient_names:
+            try:
+                pat_resp = requests.get(
+                    f"{config.PATIENT_SERVICE_URL}/api/patients/{pid}",
+                    timeout=config.REQUEST_TIMEOUT,
+                )
+            except requests.RequestException:
+                return error_response(
+                    "SERVICE_UNAVAILABLE",
+                    "Patient service is unavailable",
+                    503,
+                )
+
+            if pat_resp.status_code >= 500:
+                return error_response(
+                    "SERVICE_UNAVAILABLE",
+                    "Patient service is unavailable",
+                    503,
+                )
+            pat_data = get_service_data(pat_resp) if pat_resp.status_code == 200 else {}
+            patient_names[pid] = pat_data.get("name", f"Patient #{pid}")
+
+        serialize_appointment(row)
+        row["slot_date"] = slot_data.get("slot_date")
+        row["start_time"] = slot_data.get("start_time")
+        row["patient_name"] = patient_names[pid]
+        matching.append(row)
+
+    matching.sort(key=lambda item: (item.get("start_time") or "", item["appointment_id"]))
+
+    return jsonify({
+        "doctor_id": doctor_id,
+        "date": target_date,
+        "appointments": matching,
+        "count": len(matching),
+    }), 200
