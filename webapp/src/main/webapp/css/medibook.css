@@ -140,6 +140,17 @@ button:hover, .button:hover { background: var(--teal-dark); }
 .filter { min-width: 220px; }
 .filter button { margin-top: 0.35rem; }
 
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: end;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+.filter-bar .filter-field { flex: 1 1 260px; }
+.filter-bar .filter-date { flex: 0 1 200px; }
+
 .alert {
     margin: 1rem 0;
     padding: 0.85rem 1rem;
