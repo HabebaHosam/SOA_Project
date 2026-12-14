@@ -72,9 +72,11 @@
                         <ul class="times">
                             <c:forEach var="slot" items="${day.slots}">
                                 <li>
-                                    <span class="time"><c:out value="${slot.startTime}"/></span>
-                                    <span class="state">Available</span>
-                                    <a class="button" href="${pageContext.request.contextPath}/quote?doctorId=${doctor.doctorId}&amp;slotId=${slot.slotId}">Book</a>
+                                    <a class="slot-card" href="${pageContext.request.contextPath}/quote?doctorId=${doctor.doctorId}&amp;slotId=${slot.slotId}">
+                                        <span class="time"><c:out value="${slot.startTime}"/></span>
+                                        <span class="state">Available</span>
+                                        <span class="slot-cta">Book &rarr;</span>
+                                    </a>
                                 </li>
                             </c:forEach>
                         </ul>
