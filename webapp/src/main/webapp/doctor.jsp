@@ -25,26 +25,26 @@
             <h1>Doctor dashboard</h1>
             <p class="lede">Pick a doctor and a date to view that day's appointments and mark visits completed.</p>
         </div>
-
-        <form class="filter" action="${pageContext.request.contextPath}/doctor" method="get">
-            <label>
-                Doctor
-                <select name="doctorId" required>
-                    <option value="">Select a doctor</option>
-                    <c:forEach var="doc" items="${doctors}">
-                        <option value="${doc.doctorId}" <c:if test="${selectedDoctorId == doc.doctorId}">selected</c:if>>
-                            <c:out value="${doc.name}"/> (<c:out value="${doc.specialty}"/>)
-                        </option>
-                    </c:forEach>
-                </select>
-            </label>
-            <label>
-                Date
-                <input type="date" name="date" value="<c:out value='${selectedDate}'/>" required>
-            </label>
-            <button type="submit">Show appointments</button>
-        </form>
     </div>
+
+    <form class="panel filter-bar" action="${pageContext.request.contextPath}/doctor" method="get">
+        <label class="filter-field">
+            Doctor
+            <select name="doctorId" required>
+                <option value="">Select a doctor</option>
+                <c:forEach var="doc" items="${doctors}">
+                    <option value="${doc.doctorId}" <c:if test="${selectedDoctorId == doc.doctorId}">selected</c:if>>
+                        <c:out value="${doc.name}"/> (<c:out value="${doc.specialty}"/>)
+                    </option>
+                </c:forEach>
+            </select>
+        </label>
+        <label class="filter-date">
+            Date
+            <input type="date" name="date" value="<c:out value='${selectedDate}'/>" required>
+        </label>
+        <button type="submit">Show appointments</button>
+    </form>
 
     <c:if test="${not empty flashMessage}">
         <div class="alert ok" role="status"><c:out value="${flashMessage}"/></div>
