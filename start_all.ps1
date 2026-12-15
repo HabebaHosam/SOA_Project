@@ -1,7 +1,9 @@
-$python = "C:\Users\H P\AppData\Local\Programs\Python\Python313\python.exe"
+$defaultPython = "C:\Users\H P\AppData\Local\Programs\Python\Python313\python.exe"
 $venvPython = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
 if (Test-Path $venvPython) {
     $python = $venvPython
+} elseif (Test-Path $defaultPython) {
+    $python = $defaultPython
 } else {
     $python = "python"
 }
