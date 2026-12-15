@@ -66,24 +66,44 @@ public class DoctorDashboardServlet extends HttpServlet {
             return;
         }
 
-        Integer doctorId = positiveInt(rawDoctorId);
-        if (doctorId == null || rawDate == null || !isValidIsoDate(rawDate)) {
+        if (rawDate == null || !isValidIsoDate(rawDate)) {
             forwardError(
                     request,
                     response,
                     "VALIDATION_ERROR",
-                    "Please choose a valid doctor and date (YYYY-MM-DD).",
+                    "Please choose a valid date (YYYY-MM-DD).",
                     request.getContextPath() + "/doctor"
             );
             return;
         }
 
-        request.setAttribute("hasFilter", Boolean.TRUE);
-        request.setAttribute("selectedDoctorId", doctorId);
+        Integer doctorId = null;
+        if (rawDoctorId != null) {
+            doctorId = positiveInt(rawDoctorId);
+            if (doctorId == null) {
+                forwardError(
+                        request,
+                        response,
+                        "VALIDATION_ERROR",
+                        "Please choose a valid doctor.",
+                        request.getContextPath() + "/doctor"
+                );
+                return;
+            }
+        }
 
-        String url = ServiceConfig.APPOINTMENT_BASE_URL
-                + "/api/appointments?doctor_id=" + doctorId
-                + "&date=" + URLEncoder.encode(rawDate, StandardCharsets.UTF_8);
+        request.setAttribute("hasFilter", Boolean.TRUE);
+        if (doctorId != null) {
+            request.setAttribute("selectedDoctorId", doctorId);
+        }
+
+        StringBuilder urlBuilder = new StringBuilder(ServiceConfig.APPOINTMENT_BASE_URL)
+                .append("/api/appointments?date=")
+                .append(URLEncoder.encode(rawDate, StandardCharsets.UTF_8));
+        if (doctorId != null) {
+            urlBuilder.append("&doctor_id=").append(doctorId);
+        }
+        String url = urlBuilder.toString();
 
         ServiceResponse apptResponse = ApiClient.getInstance().get(APPOINTMENT_SERVICE, url);
         if (!apptResponse.isSuccess()) {
@@ -183,11 +203,11 @@ public class DoctorDashboardServlet extends HttpServlet {
     }
 
     private static String buildBackUrl(String contextPath, Integer doctorId, String date) {
-        if (doctorId == null || date == null || !isValidIsoDate(date)) {
+        if (date == null || !isValidIsoDate(date)) {
             return contextPath + "/doctor";
         }
-        return contextPath + "/doctor?doctorId=" + doctorId
-                + "&date=" + URLEncoder.encode(date, StandardCharsets.UTF_8);
+        String base = contextPath + "/doctor?date=" + URLEncoder.encode(date, StandardCharsets.UTF_8);
+        return doctorId == null ? base : base + "&doctorId=" + doctorId;
     }
 
     private static boolean isValidIsoDate(String value) {

@@ -30,8 +30,8 @@
     <form class="panel filter-bar" action="${pageContext.request.contextPath}/doctor" method="get">
         <label class="filter-field">
             Doctor
-            <select name="doctorId" required>
-                <option value="">Select a doctor</option>
+            <select name="doctorId">
+                <option value="">All doctors</option>
                 <c:forEach var="doc" items="${doctors}">
                     <option value="${doc.doctorId}" <c:if test="${selectedDoctorId == doc.doctorId}">selected</c:if>>
                         <c:out value="${doc.name}"/> (<c:out value="${doc.specialty}"/>)
@@ -76,6 +76,12 @@
                                 <dt>Time</dt>
                                 <dd><c:out value="${appt.startTime}"/> (<c:out value="${appt.slotDate}"/>)</dd>
                             </div>
+                            <c:if test="${not empty appt.doctorName}">
+                                <div>
+                                    <dt>Doctor</dt>
+                                    <dd><c:out value="${appt.doctorName}"/></dd>
+                                </div>
+                            </c:if>
                             <div>
                                 <dt>Patient</dt>
                                 <dd><c:out value="${appt.patientName}"/></dd>

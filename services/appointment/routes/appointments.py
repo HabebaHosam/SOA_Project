@@ -775,11 +775,11 @@ def get_appointment(appointment_id):
 
 
 def _list_doctor_appointments_by_date(doctor_id, date_str):
-    """F1: Return a doctor's appointments on a given YYYY-MM-DD date."""
+    """F1: Return appointments on a given YYYY-MM-DD date (for one doctor or all doctors)."""
     if not date_str or len(date_str) != 10:
         return error_response(
             "VALIDATION_ERROR",
-            "date is required in YYYY-MM-DD format when doctor_id is provided",
+            "date is required in YYYY-MM-DD format",
             400,
         )
     try:
@@ -791,28 +791,40 @@ def _list_doctor_appointments_by_date(doctor_id, date_str):
             400,
         )
 
-    _, doctor_err = fetch_json_resource(
-        f"{config.DOCTOR_SERVICE_URL}/api/doctors/{doctor_id}",
-        "Doctor & Schedule Service",
-        "Doctor not found",
-    )
-    if doctor_err:
-        return doctor_err
+    doctors_cache = {}
+    if doctor_id is not None:
+        doctor_data, doctor_err = fetch_json_resource(
+            f"{config.DOCTOR_SERVICE_URL}/api/doctors/{doctor_id}",
+            "Doctor & Schedule Service",
+            "Doctor not found",
+        )
+        if doctor_err:
+            return doctor_err
+        doctors_cache[doctor_id] = doctor_data
 
     conn = None
     cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
-        cursor.execute(
-            f"""
-            SELECT {APPOINTMENT_COLUMNS}
-            FROM appointments
-            WHERE doctor_id = %s
-            ORDER BY appointment_id ASC
-            """,
-            (doctor_id,),
-        )
+        if doctor_id is not None:
+            cursor.execute(
+                f"""
+                SELECT {APPOINTMENT_COLUMNS}
+                FROM appointments
+                WHERE doctor_id = %s
+                ORDER BY appointment_id ASC
+                """,
+                (doctor_id,),
+            )
+        else:
+            cursor.execute(
+                f"""
+                SELECT {APPOINTMENT_COLUMNS}
+                FROM appointments
+                ORDER BY appointment_id ASC
+                """
+            )
         rows = cursor.fetchall()
     except Exception:
         current_app.logger.exception(
@@ -847,6 +859,17 @@ def _list_doctor_appointments_by_date(doctor_id, date_str):
         if slot.get("slot_date") != date_str:
             continue
 
+        did = row["doctor_id"]
+        if did not in doctors_cache:
+            doc_data, doc_err = fetch_json_resource(
+                f"{config.DOCTOR_SERVICE_URL}/api/doctors/{did}",
+                "Doctor & Schedule Service",
+                f"Doctor {did} not found",
+            )
+            if doc_err:
+                return doc_err
+            doctors_cache[did] = doc_data
+
         patient_id = row["patient_id"]
         if patient_id not in patients_cache:
             patient_data, patient_err = fetch_json_resource(
@@ -861,6 +884,7 @@ def _list_doctor_appointments_by_date(doctor_id, date_str):
         serialize_appointment(row)
         row["slot_date"] = slot.get("slot_date")
         row["start_time"] = slot.get("start_time")
+        row["doctor_name"] = doctors_cache[did].get("name")
         row["patient_name"] = patients_cache[patient_id].get("name")
         filtered.append(row)
 
@@ -876,16 +900,20 @@ def _list_doctor_appointments_by_date(doctor_id, date_str):
 
 @appointments_bp.route("/api/appointments", methods=["GET"])
 def list_appointments():
-    """List appointments by patient_id (newest first) or by doctor_id + date (F1)."""
+    """List appointments by patient_id (newest first) or by date / doctor_id + date (F1)."""
     raw_doctor_id = request.args.get("doctor_id")
+    raw_date = request.args.get("date")
     raw_patient_id = request.args.get("patient_id")
 
-    if raw_doctor_id is not None:
+    if raw_doctor_id is not None and raw_doctor_id.strip() != "":
         doctor_id, err = parse_positive_int(raw_doctor_id, "doctor_id")
         if err:
             return err
-        date_str = request.args.get("date", "").strip()
+        date_str = (raw_date or "").strip()
         return _list_doctor_appointments_by_date(doctor_id, date_str)
+
+    if raw_date is not None:
+        return _list_doctor_appointments_by_date(None, raw_date.strip())
 
     if raw_patient_id is None:
         return error_response(

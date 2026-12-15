@@ -19,6 +19,9 @@ public class DoctorAppointment {
     @SerializedName("doctor_id")
     private int doctorId;
 
+    @SerializedName("doctor_name")
+    private String doctorName;
+
     @SerializedName("slot_id")
     private int slotId;
 
@@ -45,6 +48,10 @@ public class DoctorAppointment {
 
     public int getDoctorId() {
         return doctorId;
+    }
+
+    public String getDoctorName() {
+        return doctorName;
     }
 
     public int getSlotId() {

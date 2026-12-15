@@ -151,6 +151,102 @@ button:hover, .button:hover { background: var(--teal-dark); }
 .filter-bar .filter-field { flex: 1 1 260px; }
 .filter-bar .filter-date { flex: 0 1 200px; }
 
+/* Custom styled dropdowns across all pages */
+.mb-select {
+    position: relative;
+    width: 100%;
+}
+.mb-select-native {
+    display: none !important;
+}
+.mb-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mb-select-trigger:hover {
+    background: #fff;
+    border-color: var(--teal);
+}
+.mb-select.open .mb-select-trigger,
+.mb-select-trigger:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15, 92, 86, 0.18);
+}
+.mb-select-chevron {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+    margin-top: -2px;
+}
+.mb-select.open .mb-select-chevron {
+    transform: rotate(-135deg);
+    margin-top: 3px;
+}
+.mb-select-menu {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: none;
+    padding: 0.4rem;
+    margin: 0;
+    list-style: none;
+    background: #fffdf9;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(27, 42, 41, 0.14);
+    max-height: 260px;
+    overflow-y: auto;
+}
+.mb-select.open .mb-select-menu {
+    display: grid;
+    gap: 0.2rem;
+}
+.mb-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+.mb-select-option:hover {
+    background: #eef6f5;
+    color: var(--teal-dark);
+}
+.mb-select-option.selected {
+    background: #e3f1ef;
+    color: var(--teal-dark);
+    font-weight: 700;
+}
+.mb-select-option.selected::after {
+    content: "\2713";
+    font-size: 0.85rem;
+    color: var(--teal);
+}
+
 .alert {
     margin: 1rem 0;
     padding: 0.85rem 1rem;
