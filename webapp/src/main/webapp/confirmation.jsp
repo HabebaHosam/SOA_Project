@@ -97,7 +97,12 @@
         </dl>
 
         <div class="actions">
-            <a class="button" href="${pageContext.request.contextPath}/index">Browse doctors</a>
+            <c:if test="${empty booking.status or booking.status eq 'CONFIRMED'}">
+                <a class="button" href="${pageContext.request.contextPath}/reschedule?appointmentId=${booking.appointmentId}">
+                    Reschedule appointment
+                </a>
+            </c:if>
+            <a class="btn-secondary" href="${pageContext.request.contextPath}/index">Browse doctors</a>
         </div>
     </section>
 </main>
