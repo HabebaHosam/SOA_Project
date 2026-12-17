@@ -357,6 +357,90 @@ def get_patient(patient_id):
             conn.close()
 
 
+@patients_bp.route("/api/patients/<patient_id>/appointments", methods=["GET"])
+def get_patient_appointments(patient_id):
+    """Retrieve a patient's profile along with their appointments from Appointment Service."""
+    patient_id, err = validate_positive_int(patient_id, "patient_id")
+    if err:
+        return err
+
+    conn = None
+    cursor = None
+    try:
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        cursor.execute(
+            f"SELECT {PATIENT_PROFILE_COLUMNS} FROM patients WHERE patient_id = %s",
+            (patient_id,),
+        )
+        patient = cursor.fetchone()
+
+        if patient is None:
+            return error_response("NOT_FOUND", f"Patient {patient_id} not found", 404)
+
+    except Exception:
+        current_app.logger.exception("Database error in get_patient_appointments")
+        return error_response(
+            "INTERNAL_SERVER_ERROR",
+            "An internal database error occurred.",
+            500,
+        )
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    try:
+        response = requests.get(
+            f"{config.APPOINTMENT_SERVICE_URL}/api/appointments",
+            params={"patient_id": patient_id},
+            timeout=config.REQUEST_TIMEOUT,
+        )
+    except requests.RequestException:
+        current_app.logger.exception(
+            "Appointment service unavailable for patient %s", patient_id
+        )
+        return error_response(
+            "SERVICE_UNAVAILABLE",
+            "Appointment service is unavailable.",
+            503,
+        )
+
+    if response.status_code != 200:
+        return error_response(
+            "SERVICE_UNAVAILABLE",
+            f"Appointment service returned HTTP {response.status_code}.",
+            503,
+        )
+
+    try:
+        payload = response.json()
+    except ValueError:
+        return error_response(
+            "SERVICE_UNAVAILABLE",
+            "Appointment service returned invalid JSON.",
+            503,
+        )
+
+    if isinstance(payload, dict) and isinstance(payload.get("appointments"), list):
+        appointments = payload["appointments"]
+    elif isinstance(payload, list):
+        appointments = payload
+    else:
+        return error_response(
+            "SERVICE_UNAVAILABLE",
+            "Appointment service returned an unexpected payload.",
+            503,
+        )
+
+    result = serialize_patient(patient)
+    result["appointments"] = appointments
+    return jsonify(result), 200
+
+
 @patients_bp.route("/api/patients/<patient_id>/visits", methods=["PUT"])
 def increment_patient_visits(patient_id):
     """Atomically increment completed_visits by 1 (called by Appointment Service)."""
