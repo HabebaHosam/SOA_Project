@@ -185,6 +185,11 @@ public class RescheduleServlet extends HttpServlet {
 
         String returnTo = request.getParameter("returnTo");
         if ("my-appointments".equalsIgnoreCase(returnTo)) {
+            String notificationLabel = result.getNotification() == null ? "FAILED" : result.getNotification();
+            session.setAttribute("flashMessage",
+                    "Appointment #" + appointmentId + " rescheduled to "
+                            + result.getSlot().getSlotDate() + " at " + result.getSlot().getStartTime()
+                            + " (Notification: " + notificationLabel + "). Invoice remains unchanged.");
             response.sendRedirect(request.getContextPath() + "/my-appointments");
             return;
         }
