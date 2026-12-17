@@ -11,6 +11,9 @@ import com.google.gson.JsonSyntaxException;
  */
 public final class ServiceResponse {
 
+    public static final String UNAVAILABLE_MESSAGE =
+            "This service is temporarily unavailable, please try again";
+
     private final int statusCode;
     private final String body;
     private final String transportMessage;
@@ -49,6 +52,9 @@ public final class ServiceResponse {
         if (error != null && error.has("code") && error.get("code").isJsonPrimitive()) {
             return error.get("code").getAsString();
         }
+        if (statusCode == 503) {
+            return "SERVICE_UNAVAILABLE";
+        }
         if (!isSuccess()) {
             return "HTTP_" + statusCode;
         }
@@ -56,8 +62,8 @@ public final class ServiceResponse {
     }
 
     public String getErrorMessage() {
-        if (transportMessage != null) {
-            return transportMessage;
+        if (transportMessage != null || statusCode == 503) {
+            return UNAVAILABLE_MESSAGE;
         }
         JsonObject error = errorObject();
         if (error != null && error.has("message") && error.get("message").isJsonPrimitive()) {
