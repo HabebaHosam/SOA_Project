@@ -38,21 +38,14 @@ public class IndexServlet extends HttpServlet {
                 ServiceConfig.DOCTOR_BASE_URL + "/api/doctors");
 
         if (!allResponse.isSuccess()) {
-            request.setAttribute("errorCode", allResponse.getErrorCode());
-            request.setAttribute("errorMessage", allResponse.getErrorMessage());
-            request.setAttribute("doctors", List.of());
-            request.setAttribute("specialties", List.of());
-            request.getRequestDispatcher("/index.jsp").forward(request, response);
+            forwardError(request, response, allResponse.getErrorCode(), allResponse.getErrorMessage());
             return;
         }
 
         DoctorList allDoctors = ApiClient.getInstance().fromJson(allResponse.getBody(), DoctorList.class);
         if (allDoctors == null) {
-            request.setAttribute("errorCode", "HTTP_" + allResponse.getStatusCode());
-            request.setAttribute("errorMessage", "Doctor & Schedule service returned an unexpected response.");
-            request.setAttribute("doctors", List.of());
-            request.setAttribute("specialties", List.of());
-            request.getRequestDispatcher("/index.jsp").forward(request, response);
+            forwardError(request, response, "HTTP_" + allResponse.getStatusCode(),
+                    "Doctor & Schedule service returned an unexpected response.");
             return;
         }
 
@@ -77,22 +70,28 @@ public class IndexServlet extends HttpServlet {
                 + URLEncoder.encode(specialty, StandardCharsets.UTF_8);
         ServiceResponse filtered = ApiClient.getInstance().get(DOCTOR_SERVICE, filteredUrl);
         if (!filtered.isSuccess()) {
-            request.setAttribute("errorCode", filtered.getErrorCode());
-            request.setAttribute("errorMessage", filtered.getErrorMessage());
-            request.setAttribute("doctors", List.of());
-            request.getRequestDispatcher("/index.jsp").forward(request, response);
+            forwardError(request, response, filtered.getErrorCode(), filtered.getErrorMessage());
             return;
         }
 
         DoctorList filteredDoctors = ApiClient.getInstance().fromJson(filtered.getBody(), DoctorList.class);
         if (filteredDoctors == null) {
-            request.setAttribute("errorCode", "HTTP_" + filtered.getStatusCode());
-            request.setAttribute("errorMessage", "Doctor & Schedule service returned an unexpected response.");
-            request.setAttribute("doctors", List.of());
-        } else {
-            request.setAttribute("doctors", filteredDoctors.getDoctors());
+            forwardError(request, response, "HTTP_" + filtered.getStatusCode(),
+                    "Doctor & Schedule service returned an unexpected response.");
+            return;
         }
+        request.setAttribute("doctors", filteredDoctors.getDoctors());
         request.getRequestDispatcher("/index.jsp").forward(request, response);
+    }
+
+    private void forwardError(HttpServletRequest request, HttpServletResponse response,
+                              String errorCode, String errorMessage)
+            throws ServletException, IOException {
+        request.setAttribute("errorCode", errorCode);
+        request.setAttribute("errorMessage", errorMessage);
+        request.setAttribute("retryUrl", request.getContextPath() + "/index");
+        request.setAttribute("retryLabel", "Try again");
+        request.getRequestDispatcher("/error.jsp").forward(request, response);
     }
 
     private void pullFlash(HttpServletRequest request) {

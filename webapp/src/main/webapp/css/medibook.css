@@ -488,6 +488,46 @@ button:hover, .button:hover { background: var(--teal-dark); }
     color: var(--muted);
 }
 
+.btn-secondary {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.72rem 1.1rem;
+    background: #fff;
+    color: var(--teal-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    border-color: var(--teal);
+    background: #eef6f5;
+}
+
+.slot-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 8.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    background: #f6f1e7;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-weight: 400;
+}
+
+.slot-choice input[type="radio"] {
+    width: auto;
+    margin: 0 0 0.2rem;
+    accent-color: var(--teal);
+}
+
+.slot-choice:has(input:checked) {
+    border-color: var(--teal);
+    background: #e3f1ef;
+}
+
 @media (max-width: 720px) {
     .page-head, .account, .topbar { align-items: flex-start; flex-direction: column; }
     h1 { font-size: 1.8rem; }

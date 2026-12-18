@@ -51,14 +51,11 @@ public final class ApiClient {
     }
 
     public ServiceResponse postJson(String serviceName, String url, Object body) {
-        String json = gson.toJson(body);
-        HttpRequest request = HttpRequest.newBuilder(java.net.URI.create(url))
-                .timeout(ServiceConfig.REQUEST_TIMEOUT)
-                .header("Accept", "application/json")
-                .header("Content-Type", "application/json; charset=UTF-8")
-                .POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8))
-                .build();
-        return send(serviceName, request);
+        return sendJson(serviceName, "POST", url, body);
+    }
+
+    public ServiceResponse putJson(String serviceName, String url, Object body) {
+        return sendJson(serviceName, "PUT", url, body);
     }
 
     public ServiceResponse put(String serviceName, String url) {
@@ -66,6 +63,17 @@ public final class ApiClient {
                 .timeout(ServiceConfig.REQUEST_TIMEOUT)
                 .header("Accept", "application/json")
                 .PUT(HttpRequest.BodyPublishers.noBody())
+                .build();
+        return send(serviceName, request);
+    }
+
+    private ServiceResponse sendJson(String serviceName, String method, String url, Object body) {
+        String json = gson.toJson(body);
+        HttpRequest request = HttpRequest.newBuilder(java.net.URI.create(url))
+                .timeout(ServiceConfig.REQUEST_TIMEOUT)
+                .header("Accept", "application/json")
+                .header("Content-Type", "application/json; charset=UTF-8")
+                .method(method, HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8))
                 .build();
         return send(serviceName, request);
     }

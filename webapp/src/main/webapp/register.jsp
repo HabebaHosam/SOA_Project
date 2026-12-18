@@ -58,14 +58,12 @@
             </label>
             <label>
                 Insurance plan
-                <input type="text" name="insurancePlan" maxlength="20" list="plans"
-                       placeholder="Optional — BASIC, GOLD, or STAFF"
-                       value="<c:out value='${param.insurancePlan}'/>">
-                <datalist id="plans">
-                    <option value="BASIC"></option>
-                    <option value="GOLD"></option>
-                    <option value="STAFF"></option>
-                </datalist>
+                <select name="insurancePlan">
+                    <option value="" ${empty param.insurancePlan ? 'selected' : ''}>None (no insurance)</option>
+                    <option value="BASIC" ${param.insurancePlan eq 'BASIC' ? 'selected' : ''}>BASIC — Basic Health</option>
+                    <option value="GOLD" ${param.insurancePlan eq 'GOLD' ? 'selected' : ''}>GOLD — Gold Care</option>
+                    <option value="STAFF" ${param.insurancePlan eq 'STAFF' ? 'selected' : ''}>STAFF — University Staff</option>
+                </select>
             </label>
             <button type="submit">Register</button>
         </form>
