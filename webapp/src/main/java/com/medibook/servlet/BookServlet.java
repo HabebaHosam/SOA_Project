@@ -80,7 +80,12 @@ public class BookServlet extends HttpServlet {
         }
 
         session.setAttribute(CONFIRMATION_SESSION_ATTRIBUTE, confirmation);
-        response.sendRedirect(request.getContextPath() + "/confirmation.jsp");
+        String notificationNote = confirmation.isNotificationSent()
+                ? "Confirmation notification sent."
+                : "Confirmation notification could not be delivered.";
+        session.setAttribute("flashMessage",
+                "Appointment #" + confirmation.getAppointmentId() + " confirmed. " + notificationNote);
+        response.sendRedirect(request.getContextPath() + "/my-appointments");
     }
 
     private void forwardError(HttpServletRequest request, HttpServletResponse response,

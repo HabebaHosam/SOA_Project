@@ -21,6 +21,12 @@
                     <p><c:out value="${errorMessage}"/></p>
                 </div>
             </c:when>
+            <c:when test="${requestScope['jakarta.servlet.error.status_code'] == 503}">
+                <div class="alert" role="alert">
+                    <span class="code">SERVICE_UNAVAILABLE</span>
+                    <p>This service is temporarily unavailable, please try again</p>
+                </div>
+            </c:when>
             <c:otherwise>
                 <p class="lede">The page could not be completed. Go back and try again.</p>
             </c:otherwise>

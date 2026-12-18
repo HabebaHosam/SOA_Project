@@ -103,14 +103,14 @@ public final class ApiClient {
             return result;
         } catch (HttpTimeoutException ex) {
             LOG.log(Level.WARNING, serviceName + " timed out calling " + request.uri());
-            return ServiceResponse.unreachable("This service is temporarily unavailable, please try again");
+            return ServiceResponse.unreachable(ServiceResponse.UNAVAILABLE_MESSAGE);
         } catch (IOException ex) {
             LOG.log(Level.WARNING, serviceName + " is unreachable at " + request.uri(), ex);
-            return ServiceResponse.unreachable("This service is temporarily unavailable, please try again");
+            return ServiceResponse.unreachable(ServiceResponse.UNAVAILABLE_MESSAGE);
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
             LOG.log(Level.WARNING, serviceName + " call interrupted", ex);
-            return ServiceResponse.unreachable("This service is temporarily unavailable, please try again");
+            return ServiceResponse.unreachable(ServiceResponse.UNAVAILABLE_MESSAGE);
         }
     }
 }
