@@ -27,7 +27,7 @@
 <body>
 <jsp:include page="/WEB-INF/includes/header.jsp"/>
 <main class="shell">
-    <p class="back"><a href="${pageContext.request.contextPath}/index">Back to doctors</a></p>
+    <p class="back"><a href="${pageContext.request.contextPath}/my-appointments">Back to my appointments</a></p>
 
     <div class="page-head">
         <div>
@@ -57,6 +57,9 @@
                         The slot was updated, though notification delivery failed. Invoice remains unchanged.
                     </c:otherwise>
                 </c:choose>
+            </p>
+            <p class="actions" style="margin-top: 0.75rem;">
+                <a class="button" href="${pageContext.request.contextPath}/my-appointments">Back to my appointments</a>
             </p>
         </div>
     </c:if>
@@ -123,7 +126,7 @@
 
                 <div class="actions">
                     <button type="submit">Confirm Reschedule</button>
-                    <a class="btn-secondary" href="${pageContext.request.contextPath}/index">Cancel</a>
+                    <a class="btn-secondary" href="${pageContext.request.contextPath}/my-appointments">Cancel</a>
                 </div>
             </form>
         </c:otherwise>

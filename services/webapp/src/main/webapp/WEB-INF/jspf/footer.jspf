@@ -1,4 +1,0 @@
-</main>
-<footer class="footer"><c:out value="${clinicName}"/> &middot; IS434 Service-Oriented Architecture</footer>
-</body>
-</html>
