@@ -29,9 +29,8 @@ public class SlotsServlet extends HttpServlet {
 
         Integer doctorId = positiveInt(request.getParameter("doctorId"));
         if (doctorId == null) {
-            request.setAttribute("errorCode", "VALIDATION_ERROR");
-            request.setAttribute("errorMessage", "Choose a doctor to see available appointment times.");
-            request.getRequestDispatcher("/slots.jsp").forward(request, response);
+            forwardError(request, response, "VALIDATION_ERROR",
+                    "Choose a doctor to see available appointment times.", null);
             return;
         }
         request.setAttribute("doctorId", doctorId);
@@ -40,17 +39,15 @@ public class SlotsServlet extends HttpServlet {
                 DOCTOR_SERVICE,
                 ServiceConfig.DOCTOR_BASE_URL + "/api/doctors/" + doctorId);
         if (!doctorResponse.isSuccess()) {
-            request.setAttribute("errorCode", doctorResponse.getErrorCode());
-            request.setAttribute("errorMessage", doctorResponse.getErrorMessage());
-            request.getRequestDispatcher("/slots.jsp").forward(request, response);
+            forwardError(request, response, doctorResponse.getErrorCode(),
+                    doctorResponse.getErrorMessage(), doctorId);
             return;
         }
 
         Doctor doctor = ApiClient.getInstance().fromJson(doctorResponse.getBody(), Doctor.class);
         if (doctor == null || doctor.getDoctorId() <= 0) {
-            request.setAttribute("errorCode", "HTTP_" + doctorResponse.getStatusCode());
-            request.setAttribute("errorMessage", "Doctor & Schedule service returned an unexpected response.");
-            request.getRequestDispatcher("/slots.jsp").forward(request, response);
+            forwardError(request, response, "HTTP_" + doctorResponse.getStatusCode(),
+                    "Doctor & Schedule service returned an unexpected response.", doctorId);
             return;
         }
         request.setAttribute("doctor", doctor);
@@ -59,20 +56,31 @@ public class SlotsServlet extends HttpServlet {
                 DOCTOR_SERVICE,
                 ServiceConfig.DOCTOR_BASE_URL + "/api/doctors/" + doctorId + "/slots");
         if (!slotsResponse.isSuccess()) {
-            request.setAttribute("errorCode", slotsResponse.getErrorCode());
-            request.setAttribute("errorMessage", slotsResponse.getErrorMessage());
-            request.getRequestDispatcher("/slots.jsp").forward(request, response);
+            forwardError(request, response, slotsResponse.getErrorCode(),
+                    slotsResponse.getErrorMessage(), doctorId);
             return;
         }
 
         SlotList slotList = ApiClient.getInstance().fromJson(slotsResponse.getBody(), SlotList.class);
         if (slotList == null) {
-            request.setAttribute("errorCode", "HTTP_" + slotsResponse.getStatusCode());
-            request.setAttribute("errorMessage", "Doctor & Schedule service returned an unexpected response.");
-        } else {
-            request.setAttribute("slotDays", SlotGrouper.byDate(slotList.getSlots()));
+            forwardError(request, response, "HTTP_" + slotsResponse.getStatusCode(),
+                    "Doctor & Schedule service returned an unexpected response.", doctorId);
+            return;
         }
+        request.setAttribute("slotDays", SlotGrouper.byDate(slotList.getSlots()));
         request.getRequestDispatcher("/slots.jsp").forward(request, response);
+    }
+
+    private void forwardError(HttpServletRequest request, HttpServletResponse response,
+                              String errorCode, String errorMessage, Integer doctorId)
+            throws ServletException, IOException {
+        request.setAttribute("errorCode", errorCode);
+        request.setAttribute("errorMessage", errorMessage);
+        if (doctorId != null) {
+            request.setAttribute("retryUrl", request.getContextPath() + "/slots?doctorId=" + doctorId);
+            request.setAttribute("retryLabel", "Try again");
+        }
+        request.getRequestDispatcher("/error.jsp").forward(request, response);
     }
 
     private static Integer positiveInt(String raw) {

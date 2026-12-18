@@ -102,6 +102,7 @@
                     Reschedule appointment
                 </a>
             </c:if>
+            <a class="btn-secondary" href="${pageContext.request.contextPath}/my-appointments">My appointments</a>
             <a class="btn-secondary" href="${pageContext.request.contextPath}/index">Browse doctors</a>
         </div>
     </section>
