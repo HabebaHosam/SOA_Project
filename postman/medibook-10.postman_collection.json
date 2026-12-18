@@ -3720,13 +3720,23 @@
           "name": "Reschedule to a slot that is already booked - 409 SLOT_NOT_AVAILABLE",
           "event": [
             {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({ url: pm.collectionVariables.get(\"doctor_url\") + \"/api/slots/\" + pm.collectionVariables.get(\"resch_slot_a\") + \"/reserve\", method: \"PUT\" }, function () {});"
+                ]
+              }
+            },
+            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
                   "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
-                  "pm.test(\"Error code is SLOT_NOT_AVAILABLE\", function () { pm.expect(pm.response.json().error.code).to.eql(\"SLOT_NOT_AVAILABLE\"); });"
+                  "pm.test(\"Error code is SLOT_NOT_AVAILABLE\", function () { pm.expect(pm.response.json().error.code).to.eql(\"SLOT_NOT_AVAILABLE\"); });",
+                  "pm.sendRequest({ url: pm.collectionVariables.get(\"doctor_url\") + \"/api/slots/\" + pm.collectionVariables.get(\"resch_slot_a\") + \"/release\", method: \"PUT\" }, function () {});"
                 ]
               }
             }
@@ -3753,7 +3763,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"new_slot_id\": {{resch_slot_b}}\n}",
+              "raw": "{\n  \"new_slot_id\": {{resch_slot_a}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
